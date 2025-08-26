@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance de Ventas Profesional - FabiPlast</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e293b;
+            --secondary-color: #334155;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #06b6d4;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Header Professional */
+        .header {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 32px 24px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--success-color), var(--warning-color));
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        .company-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .company-logo i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .period-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--accent-color), var(--info-color));
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* KPI Cards Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-color);
+            transition: height 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .kpi-card:hover::before {
+            height: 6px;
+        }
+
+        .kpi-card:nth-child(1)::before { background: var(--success-color); }
+        .kpi-card:nth-child(2)::before { background: var(--accent-color); }
+        .kpi-card:nth-child(3)::before { background: var(--warning-color); }
+        .kpi-card:nth-child(4)::before { background: var(--info-color); }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .kpi-card:nth-child(1) .kpi-icon { background: var(--success-color); }
+        .kpi-card:nth-child(2) .kpi-icon { background: var(--accent-color); }
+        .kpi-card:nth-child(3) .kpi-icon { background: var(--warning-color); }
+        .kpi-card:nth-child(4) .kpi-icon { background: var(--info-color); }
+
+        .kpi-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .kpi-change {
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .kpi-change.positive { color: var(--success-color); }
+        .kpi-change.neutral { color: var(--info-color); }
+
+        /* Chart Section */
+        .chart-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .chart-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+        }
+
+        .chart-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .chart-title i {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .chart-subtitle {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+            margin-bottom: 24px;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--warning-color), var(--danger-color));
+        }
+
+        .summary-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .summary-title i {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--warning-color), var(--danger-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--light-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .summary-row:hover {
+            background: #f1f5f9;
+            transform: translateX(4px);
+        }
+
+        .summary-row.total {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .summary-row.total:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        }
+
+        .summary-label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-value {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        /* Legend personalizada */
+        .custom-legend {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px;
+            background: var(--light-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .legend-item:hover {
+            background: #f1f5f9;
+            transform: scale(1.02);
+        }
+
+        .legend-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .legend-text {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .legend-value {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 24px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 640px) {
+            .container {
+                padding: 32px;
+                max-width: 800px;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .custom-legend {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1200px;
+                padding: 48px;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .chart-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .chart-container {
+                height: 400px;
+            }
+            
+            .custom-legend {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .kpi-card, .chart-card, .summary-section {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .kpi-card:nth-child(2) { animation-delay: 0.1s; }
+        .kpi-card:nth-child(3) { animation-delay: 0.2s; }
+        .kpi-card:nth-child(4) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Profesional -->
+        <div class="header">
+            <div class="header-content">
+                <div class="company-logo">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h1>Balance de Ventas</h1>
+                <div class="subtitle">Análisis Financiero Profesional</div>
+                <div class="period-badge">
+                    <i class="fas fa-calendar-alt"></i>
+                    Período: 18 - 23 Agosto 2025
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="kpi-title">Total General</div>
+                </div>
+                <div class="kpi-value">$3.412.510</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    100% del objetivo
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="kpi-title">Rafael Depósito</div>
+                </div>
+                <div class="kpi-value">$2.137.920</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-percentage"></i>
+                    62.6% participación
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="kpi-title">Ventas Locales</div>
+                </div>
+                <div class="kpi-value">$1.274.590</div>
+                <div class="kpi-change neutral">
+                    <i class="fas fa-chart-pie"></i>
+                    37.4% participación
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="kpi-title">Total Pedidos</div>
+                </div>
+                <div class="kpi-value">113</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-boxes"></i>
+                    Órdenes procesadas
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="chart-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-pie"></i>
+                        Distribución por Canal
+                    </div>
+                    <div class="chart-subtitle">Análisis de participación en ventas</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="custom-legend" id="salesLegend"></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-trophy"></i>
+                        Top 5 Productos
+                    </div>
+                    <div class="chart-subtitle">Productos más vendidos por unidad</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="productsChart"></canvas>
+                </div>
+                <div class="custom-legend" id="productsLegend"></div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-money-bill-wave"></i>
+                        Ventas por Método de Pago (Valentina)
+                    </div>
+                    <div class="chart-subtitle">Análisis de métodos de pago</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="paymentMethodsChart"></canvas>
+                </div>
+                <div class="custom-legend" id="paymentMethodsLegend"></div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <div class="summary-header">
+                <div class="summary-title">
+                    <i class="fas fa-calculator"></i>
+                    Resumen Ejecutivo
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-row">
+                    <div class="summary-label">
+                        <i class="fas fa-warehouse"></i>
+                        Participación Rafael
+                    </div>
+                    <div class="summary-value">62.6%</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">
+                        <i class="fas fa-store"></i>
+                        Participación Local
+                    </div>
+                    <div class="summary-value">37.4%</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">
+                        <i class="fas fa-box"></i>
+                        Pedidos Rafael
+                    </div>
+                    <div class="summary-value">12 órdenes</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">
+                        <i class="fas fa-shopping-bag"></i>
+                        Pedidos Local
+                    </div>
+                    <div class="summary-value">101 órdenes</div>
+                </div>
+                <div class="summary-row total">
+                    <div class="summary-label">
+                        <i class="fas fa-coins"></i>
+                        TOTAL PERÍODO
+                    </div>
+                    <div class="summary-value">$3.412.510</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-chart-line"></i>
+            Reporte semanal • FabiPlast © 2025
+        </div>
+    </div>
+
+    <script>
+        // Configuración de Chart.js
+        Chart.defaults.font.family = 'Inter';
+        Chart.defaults.font.size = 13;
+        Chart.defaults.font.weight = '500';
+
+        // Configuración de colores profesionales
+        const colors = {
+            primary: ['#3b82f6', '#10b981'],
+            products: ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6'],
+            paymentMethods: ['#10b981', '#3b82f6', '#f59e0b', '#06b6d4']
+        };
+
+        // Datos para distribución de ventas
+        const salesData = {
+            labels: ['Rafael Depósito', 'Ventas Locales'],
+            datasets: [{
+                data: [2137920, 1274590],
+                backgroundColor: colors.primary,
+                borderWidth: 0,
+                hoverBorderWidth: 4,
+                hoverBorderColor: '#ffffff'
+            }]
+        };
+
+        // Datos para productos más vendidos
+        const productsData = {
+            labels: ['Bandeja Plástica 13x17cm', 'Bandeja Plástica Blanplas 103', 'Vaso Plástico 110cc', 'Caja de Pizza Corrugada', 'Bolsa Consorcio 60x90cm'],
+            datasets: [{
+                data: [2300, 700, 400, 391, 333],
+                backgroundColor: colors.products,
+                borderWidth: 0,
+                hoverBorderWidth: 4,
+                hoverBorderColor: '#ffffff'
+            }]
+        };
+
+        // Datos para métodos de pago de Valentina
+        const paymentMethodsData = {
+            labels: ['Efectivo', 'Transferencia', 'Tarjeta', 'QR'],
+            datasets: [{
+                data: [865391, 259556, 103643, 46000],
+                backgroundColor: colors.paymentMethods,
+                borderWidth: 0,
+                hoverBorderWidth: 4,
+                hoverBorderColor: '#ffffff'
+            }]
+        };
+
+        // Configuración común de charts
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                    titleColor: '#ffffff',
+                    bodyColor: '#ffffff',
+                    borderColor: '#ffffff',
+                    borderWidth: 1,
+                    cornerRadius: 12,
+                    padding: 12,
+                    titleFont: {
+                        size: 14,
+                        weight: 'bold'
+                    },
+                    bodyFont: {
+                        size: 13,
+                        weight: '500'
+                    },
+                    callbacks: {
+                        label: function(context) {
+                            const value = context.parsed;
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                            
+                            if (context.chart.canvas.id === 'productsChart') {
+                                return `${value.toLocaleString('es-AR')} unidades (${percentage}%)`;
+                            } else {
+                                return `$${value.toLocaleString('es-AR')} (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            },
+            elements: {
+                arc: {
+                    borderWidth: 0
+                }
+            },
+            animation: {
+                animateScale: true,
+                animateRotate: true,
+                duration: 2000,
+                easing: 'easeInOutQuart'
+            },
+            cutout: '60%'
+        };
+
+        // Crear charts
+        const salesChart = new Chart(document.getElementById('salesChart'), {
+            type: 'doughnut',
+            data: salesData,
+            options: chartOptions
+        });
+
+        const productsChart = new Chart(document.getElementById('productsChart'), {
+            type: 'doughnut',
+            data: productsData,
+            options: chartOptions
+        });
+
+        const paymentMethodsChart = new Chart(document.getElementById('paymentMethodsChart'), {
+            type: 'doughnut',
+            data: paymentMethodsData,
+            options: chartOptions
+        });
+
+        // Función para crear leyendas personalizadas
+        function createCustomLegend(chartData, containerId, isMonetary = false) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = ''; // Limpiar leyenda anterior
+            
+            const total = chartData.datasets[0].data.reduce((a, b) => a + b, 0);
+
+            chartData.labels.forEach((label, index) => {
+                const value = chartData.datasets[0].data[index];
+                const color = chartData.datasets[0].backgroundColor[index];
+                const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+                
+                const leftDiv = document.createElement('div');
+                leftDiv.className = 'legend-left';
+                
+                const colorDiv = document.createElement('div');
+                colorDiv.className = 'legend-color';
+                colorDiv.style.backgroundColor = color;
+                
+                const textDiv = document.createElement('div');
+                textDiv.className = 'legend-text';
+                textDiv.textContent = label;
+                
+                const valueDiv = document.createElement('div');
+                valueDiv.className = 'legend-value';
+                if (isMonetary) {
+                    valueDiv.textContent = `$${value.toLocaleString('es-AR')} (${percentage}%)`;
+                } else {
+                    valueDiv.textContent = `${value.toLocaleString('es-AR')} (${percentage}%)`;
+                }
+                
+                leftDiv.appendChild(colorDiv);
+                leftDiv.appendChild(textDiv);
+                legendItem.appendChild(leftDiv);
+                legendItem.appendChild(valueDiv);
+                container.appendChild(legendItem);
+            });
+        }
+
+        // Crear leyendas personalizadas
+        createCustomLegend(salesData, 'salesLegend', true);
+        createCustomLegend(productsData, 'productsLegend', false);
+        createCustomLegend(paymentMethodsData, 'paymentMethodsLegend', true);
+
+        // Animación de números al cargar
+        function animateCounters() {
+            const counters = document.querySelectorAll('.kpi-value');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace(/[$,.]/g, ''));
+                const duration = 2000;
+                let start = 0;
+                const step = (timestamp) => {
+                    if (!start) start = timestamp;
+                    const progress = timestamp - start;
+                    const current = Math.min(Math.floor(progress / duration * target), target);
+                    
+                    if (counter.textContent.includes('$')) {
+                        counter.textContent = `$${current.toLocaleString('es-AR')}`;
+                    } else {
+                        counter.textContent = current.toLocaleString('es-AR');
+                    }
+
+                    if (progress < duration) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        if (counter.textContent.includes('$')) {
+                           counter.textContent = `$${target.toLocaleString('es-AR')}`;
+                        } else {
+                           counter.textContent = target.toLocaleString('es-AR');
+                        }
+                    }
+                };
+                window.requestAnimationFrame(step);
+            });
+        }
+
+        // Efectos de hover en cards
+        document.querySelectorAll('.kpi-card, .chart-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+                this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Inicializar animaciones
+        window.addEventListener('load', () => {
+            setTimeout(animateCounters, 500);
+        });
+    </script>
+</body>
+</html>
